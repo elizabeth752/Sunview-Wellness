@@ -1,47 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 574" role="img" aria-labelledby="ptitle pdesc" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 528" role="img" aria-labelledby="ptitle pdesc" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
   <title id="ptitle">Physical signs family members may notice</title>
   <desc id="pdesc">Seven physical signs that may be noticeable to family members during a heavy drinker's holiday visit: facial flushing or redness; a puffy or swollen face; unexplained bruises; stomach trouble such as nausea, vomiting, or upper abdominal pain; shaky hands, or tremors; changes in appetite, weight, or sleep; and memory problems or less attention to hygiene and appearance. No single sign confirms alcohol use disorder, and each can have other causes.</desc>
-  <rect width="1200" height="574" fill="#FFFFFF"/>
-  <text x="56" y="52" font-family="Georgia, 'Playfair Display', serif" font-size="28" font-weight="700" fill="#545555">Signs family members may notice</text>
+  <rect width="1200" height="528" fill="#FFFFFF"/>
 
   <g font-size="15">
-    <g transform="translate(56,78)">
+    <g transform="translate(56,32)">
       <rect width="1088" height="56" rx="10" fill="#F0FAFA"/>
       <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
       <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="60" y="34" font-weight="700" fill="#3E4444">Facial flushing or redness</text>
     </g>
-    <g transform="translate(56,140)">
+    <g transform="translate(56,94)">
       <rect width="1088" height="56" rx="10" fill="#FFFFFF"/>
       <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
       <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="60" y="34" font-weight="700" fill="#3E4444">A puffy or swollen face</text>
     </g>
-    <g transform="translate(56,202)">
+    <g transform="translate(56,156)">
       <rect width="1088" height="56" rx="10" fill="#F0FAFA"/>
       <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
       <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="60" y="34" font-weight="700" fill="#3E4444">Unexplained bruises</text>
     </g>
-    <g transform="translate(56,264)">
+    <g transform="translate(56,218)">
       <rect width="1088" height="56" rx="10" fill="#FFFFFF"/>
       <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
       <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="60" y="34" font-weight="700" fill="#3E4444">Stomach trouble: nausea, vomiting, or upper abdominal pain</text>
     </g>
-    <g transform="translate(56,326)">
+    <g transform="translate(56,280)">
       <rect width="1088" height="56" rx="10" fill="#F0FAFA"/>
       <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
       <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="60" y="34" font-weight="700" fill="#3E4444">Shaky hands, or tremors</text>
     </g>
-    <g transform="translate(56,388)">
+    <g transform="translate(56,342)">
       <rect width="1088" height="56" rx="10" fill="#FFFFFF"/>
       <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
       <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="60" y="34" font-weight="700" fill="#3E4444">Changes in appetite, weight, or sleep</text>
     </g>
-    <g transform="translate(56,450)">
+    <g transform="translate(56,404)">
       <rect width="1088" height="56" rx="10" fill="#F0FAFA"/>
       <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
       <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -49,5 +48,5 @@
     </g>
   </g>
 
-  <text x="56" y="536" font-size="13" fill="#6B6C6C" font-style="italic">Recurring signs, multiple symptoms, or a noticeable change in habits may warrant a closer look.</text>
+  <text x="56" y="490" font-size="13" fill="#6B6C6C" font-style="italic">Recurring signs, multiple symptoms, or a noticeable change in habits may warrant a closer look.</text>
 </svg>
