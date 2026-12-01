@@ -13,7 +13,7 @@ const { title, crumbs, narrow = true } = Astro.props;
   <SunMark variant="rays" ripple class="pointer-events-none absolute -right-16 -top-16 -z-10 h-[420px] w-[420px] text-gold/60 lg:h-[520px] lg:w-[520px]" />
   <div class="container-x pb-10 pt-8 sm:pb-12 sm:pt-10 lg:pb-[60px] lg:pt-[54px]">
     <div class:list={['sv-banner-col', narrow && 'is-narrow']}>
-      <nav aria-label="Breadcrumb" class="mb-4 text-[13px] text-white/80">
+      <nav aria-label="Breadcrumb" class="mb-4 text-[13px] text-white/90">
         <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
           {[{ name: 'Home', href: '/' }, ...crumbs].map((c, i, all) => (
             <li class="inline-flex min-w-0 items-center gap-2">

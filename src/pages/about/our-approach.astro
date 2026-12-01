@@ -90,7 +90,7 @@ const link = 'font-bold text-teal underline decoration-2 underline-offset-4 hove
       </div>
       <ol class="mt-12 grid gap-6 lg:grid-cols-3 lg:items-end">
         {stages.map((s, i) => (
-          <li class:list={['flex flex-col rounded-t-[var(--radius-lg)] border-b-4 border-teal p-7', i === 0 && 'bg-mist lg:min-h-[380px]', i === 1 && 'bg-teal/10 lg:min-h-[440px]', i === 2 && 'bg-teal text-white lg:min-h-[500px]']}>
+          <li class:list={['flex flex-col rounded-t-[var(--radius-lg)] border-b-4 border-teal p-7', i === 0 && 'bg-mist lg:min-h-[380px]', i === 1 && 'bg-teal/10 lg:min-h-[440px]', i === 2 && 'bg-teal-deep text-white lg:min-h-[500px]']}>
             <span class:list={['font-sans text-sm font-extrabold', i === 2 ? 'text-sun' : 'text-teal']}>Step {i + 1}</span>
             <h3 class:list={['mt-1 text-3xl', i === 2 && 'text-white']}>{s.name}</h3>
             <p class:list={['mt-4 font-display text-xl italic leading-snug', i === 2 ? 'text-white' : 'text-teal']}>{s.ask}</p>

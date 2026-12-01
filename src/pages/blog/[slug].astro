@@ -175,8 +175,8 @@ const cardCls = 'rounded-[var(--radius-card)] bg-white p-6';
           <p class="text-[15px] leading-snug text-white/85 lg:text-sm xl:text-[15px]">
             <a href={author.href} class="font-bold text-white hover:underline">{author.name}</a><span class="hidden font-bold text-white lg:inline">, {author.creds}</span><span aria-hidden="true"> · </span><span class="whitespace-nowrap">{author.role}</span>
           </p>
-          <p class="mt-1 hidden text-sm leading-[1.55] text-white/80 lg:line-clamp-2">{bylineBio}</p>
-          <a href={author.href} class="mt-1 hidden items-center gap-1 text-[13px] font-extrabold text-gold hover:text-white hover:underline lg:inline-flex" aria-label={`Read more about ${author.name}`}>Read more <span aria-hidden="true">→</span></a>
+          <p class="mt-1 hidden text-sm leading-[1.55] text-white/90 lg:line-clamp-2">{bylineBio}</p>
+          <a href={author.href} class="mt-1 hidden items-center gap-1 text-[13px] font-extrabold text-white underline decoration-gold decoration-2 underline-offset-4 hover:decoration-white lg:inline-flex" aria-label={`Read more about ${author.name}`}>Read more <span aria-hidden="true">→</span></a>
         </div>
       </div>
       {/* Category · date, then Share on (right-aligned at ≥1024px) */}

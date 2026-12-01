@@ -92,12 +92,9 @@ const faqs = [
       <img src={p.logo} alt={`${S} logo`} width="160" height="48" loading="lazy" class="h-10 w-auto max-w-[180px] shrink-0 object-contain" />
       <dl class="grid flex-1 grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-4">
         {glance.map((g) => (
-          <div class="flex items-start gap-3">
-            <Icon name={g.icon} class="mt-0.5 h-5 w-5 shrink-0 text-teal" />
-            <div class="flex flex-col-reverse">
-              <dt class="text-xs font-bold uppercase tracking-[0.08em] text-muted">{g.label}</dt>
-              <dd class="font-extrabold text-charcoal">{g.value}</dd>
-            </div>
+          <div class="relative flex flex-col-reverse pl-8">
+            <dt class="text-xs font-bold uppercase tracking-[0.08em] text-muted"><Icon name={g.icon} class="absolute left-0 top-0.5 h-5 w-5 text-teal" />{g.label}</dt>
+            <dd class="font-extrabold text-charcoal">{g.value}</dd>
           </div>
         ))}
       </dl>
@@ -211,7 +208,7 @@ const faqs = [
       <div>
         <h2 class="text-3xl text-white sm:text-[2.1875rem]">Get Your {A} Benefits Verified</h2>
         <p class="mt-5 text-lg text-white/90">Send your details and our admissions team will check your {A} benefits for free. No commitment, and everything you share is confidential.</p>
-        <p class="mt-6 text-sm text-white/80">More about <a href="/admissions/insurance/" class="font-bold text-white underline">insurance and payment</a> · <a href="/admissions/faq/" class="font-bold text-white underline">admissions FAQ</a> · <a href="/admissions/" class="font-bold text-white underline">how admissions works</a></p>
+        <p class="mt-6 text-sm text-white/90">More about <a href="/admissions/insurance/" class="font-bold text-white underline">insurance and payment</a> · <a href="/admissions/faq/" class="font-bold text-white underline">admissions FAQ</a> · <a href="/admissions/" class="font-bold text-white underline">how admissions works</a></p>
       </div>
       <div>
         <ul class="space-y-2 text-white/90">

@@ -11,7 +11,7 @@ const steps = ['Learn', 'Apply', 'Experience', 'Process', 'Adjust', 'Apply again
     const y = 50 + 42 * Math.sin(a);
     return (
       <li class="absolute flex h-[26%] w-[26%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-white text-center shadow-[var(--shadow-soft)] ring-1 ring-line" style={`left:${x}%;top:${y}%`}>
-        <span class="font-sans text-[11px] font-extrabold text-gold">{String(i + 1).padStart(2, '0')}</span>
+        <span class="font-sans text-[11px] font-extrabold text-teal">{String(i + 1).padStart(2, '0')}</span>
         <span class="px-1 text-[12px] font-extrabold leading-tight text-charcoal sm:text-sm">{s}</span>
       </li>
     );

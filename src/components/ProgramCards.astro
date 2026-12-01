@@ -7,7 +7,7 @@ const { linkCards = true } = Astro.props;
 <div class="grid gap-6 lg:grid-cols-3">
   {PROGRAMS.map((p, i) => (
     <article id={p.code.toLowerCase()} class="card relative flex scroll-mt-32 flex-col overflow-hidden !p-0">
-      <div class:list={['px-7 pb-6 pt-7', i === 0 ? 'bg-teal text-white' : i === 1 ? 'bg-teal-light text-white' : 'bg-cream text-charcoal']}>
+      <div class:list={['px-7 pb-6 pt-7', i === 0 ? 'bg-teal-deep text-white' : i === 1 ? 'bg-teal text-white' : 'bg-cream text-charcoal']}>
         <p class="font-display text-5xl font-extrabold leading-none">{p.code}</p>
         <h3 class:list={['mt-2 font-sans text-lg font-extrabold', i < 2 ? 'text-white' : 'text-charcoal']}>{p.name}</h3>
       </div>

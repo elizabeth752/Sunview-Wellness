@@ -55,7 +55,7 @@ const hasBelow = Astro.slots.has('below');
   <div class:list={['grid items-center gap-12', hasAside && 'lg:grid-cols-[1.15fr_0.85fr]']}>
     <div class="max-w-3xl">
       {crumbs.length > 0 && (
-        <nav aria-label="Breadcrumb" class="mb-5 text-sm text-white/80">
+        <nav aria-label="Breadcrumb" class="mb-5 text-sm text-white/90">
           <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
             {[{ name: 'Home', href: '/' }, ...crumbs].map((c, i, all) => (
               <li class="inline-flex items-center gap-2">

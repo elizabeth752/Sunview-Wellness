@@ -101,7 +101,7 @@ const faqs = [
       </div>
       <ol class="flex flex-wrap gap-3" aria-label="The practice loop in OP">
         {loop.map((l, i) => (
-          <li class="inline-flex items-center gap-3 rounded-full bg-white/10 px-5 py-3 font-extrabold text-white ring-1 ring-white/25">
+          <li class="inline-flex items-center gap-3 rounded-full bg-teal-deep px-5 py-3 font-extrabold text-white ring-1 ring-white/25">
             {/* Number and label in separate elements with a real space between them (QA batch 1, item 30);
                  the <ol> already announces the position, so the visual number is hidden from screen readers */}
             <span class="font-sans text-sm text-sun" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{' '}<span>{l}</span>

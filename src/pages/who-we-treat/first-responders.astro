@@ -117,7 +117,7 @@ const others = AUDIENCE_PAGES.filter((p) => p.href !== path);
           {rotation.map((d, i) => (
             <li class="flex flex-col items-center gap-1.5">
               <span class="text-xs font-extrabold text-muted">Day {i + 1}</span>
-              <span class:list={['flex h-14 w-full items-center justify-center rounded-[10px] text-xs font-bold', d === 'shift' ? 'bg-charcoal/80 text-white' : 'bg-mist text-muted']}>{d === 'shift' ? 'Shift' : 'Off'}</span>
+              <span class:list={['flex h-14 w-full items-center justify-center rounded-[10px] text-xs font-bold', d === 'shift' ? 'bg-charcoal text-white' : 'bg-mist text-muted']}>{d === 'shift' ? 'Shift' : 'Off'}</span>
               <span class:list={['flex h-8 w-full items-center justify-center rounded-[10px] text-[11px] font-bold', iopDays.has(i) ? 'bg-teal-deep text-white' : 'bg-transparent']}>{iopDays.has(i) ? 'IOP' : ''}</span>
             </li>
           ))}
@@ -134,7 +134,7 @@ const others = AUDIENCE_PAGES.filter((p) => p.href !== path);
       <div>
         <h2 id="trauma" tabindex="-1" class="toc-target text-3xl text-white sm:text-[2.1875rem]">Treating PTSD, Trauma and Substance Use Together</h2>
         <p class="mt-5 text-lg text-white/85">For first responders, drinking or using is often how the trauma gets managed. Treating one without the other rarely holds. At Sunview, substance use and co-occurring trauma, PTSD, anxiety and depression are treated together, with one team and one plan.</p>
-        <p class="mt-4 text-lg text-white/85">Group gives you a place to say things out loud with other adults who are doing the same work on themselves. Your individual therapist uses approaches like <a href="/therapies/internal-family-systems/" class="font-bold text-gold hover:text-white">Internal Family Systems</a>, <a href="/therapies/cbt/" class="font-bold text-gold hover:text-white">CBT</a> and <a href="/therapies/dbt/" class="font-bold text-gold hover:text-white">DBT</a>.</p>
+        <p class="mt-4 text-lg text-white/85">Group gives you a place to say things out loud with other adults who are doing the same work on themselves. Your individual therapist uses approaches like <a href="/therapies/internal-family-systems/" class="font-bold text-white underline decoration-gold decoration-2 underline-offset-4 hover:decoration-white">Internal Family Systems</a>, <a href="/therapies/cbt/" class="font-bold text-white underline decoration-gold decoration-2 underline-offset-4 hover:decoration-white">CBT</a> and <a href="/therapies/dbt/" class="font-bold text-white underline decoration-gold decoration-2 underline-offset-4 hover:decoration-white">DBT</a>.</p>
         <a href="/what-we-treat/mental-health/trauma-ptsd/" class="btn-sun mt-8">Trauma and PTSD treatment <Icon name="arrow" /></a>
       </div>
       <ul class="grid gap-4">

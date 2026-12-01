@@ -18,9 +18,9 @@ const bento = [
 
 const layers = [
   { label: 'What brought you here', note: 'Cravings, low mood, anxiety, conflict', w: 'w-[38%]', tone: 'bg-white text-teal' },
-  { label: 'The patterns underneath', note: 'How you cope, what sets you off', w: 'w-[56%]', tone: 'bg-white/25 text-white' },
-  { label: 'Relationships and family systems', note: 'The roles you learned and still play', w: 'w-[74%]', tone: 'bg-white/15 text-white' },
-  { label: 'Past experiences', note: 'What happened, and what it taught you', w: 'w-[92%]', tone: 'bg-white/10 text-white' },
+  { label: 'The patterns underneath', note: 'How you cope, what sets you off', w: 'w-[56%]', tone: 'bg-white/10 text-white' },
+  { label: 'Relationships and family systems', note: 'The roles you learned and still play', w: 'w-[74%]', tone: 'bg-black/10 text-white' },
+  { label: 'Past experiences', note: 'What happened, and what it taught you', w: 'w-[92%]', tone: 'bg-black/20 text-white' },
 ];
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
@@ -98,13 +98,13 @@ const faqs = [
             <>
               <div class:list={['rounded-[14px] px-4 py-3 text-center', l.w, l.tone]}>
                 <p class="font-extrabold">{l.label}</p>
-                <p class:list={['text-xs', i === 0 ? 'text-muted' : 'text-white/80']}>{l.note}</p>
+                <p class:list={['text-xs', i === 0 ? 'text-muted' : 'text-white']}>{l.note}</p>
               </div>
               {i === 0 && <div class="my-1 h-px w-full bg-gradient-to-r from-transparent via-sun to-transparent" aria-hidden="true"></div>}
             </>
           ))}
         </div>
-        <p class="mt-3 text-center text-xs uppercase tracking-[0.12em] text-white/70">Above the line: what you see · Below: what we explore</p>
+        <p class="mt-3 text-center text-xs uppercase tracking-[0.12em] text-white/90">Above the line: what you see · Below: what we explore</p>
       </div>
     </div>
   </section>
@@ -140,9 +140,9 @@ const faqs = [
               <p class="pt-4 font-sans text-sm font-extrabold uppercase tracking-[0.08em] text-muted sm:pt-0 sm:text-center">{d}</p>
               <div class="flex flex-col gap-2">
               <div class="rounded-[12px] bg-teal px-3 py-4 text-white">
-                <p class="text-xs text-white/80">9 AM – 1 PM</p>
+                <p class="text-xs text-white/90">9 AM – 1 PM</p>
                 <p class="font-extrabold">Group</p>
-                <p class="text-xs text-white/80">Same facilitator</p>
+                <p class="text-xs text-white/90">Same facilitator</p>
               </div>
               {i === 1 && <div class="rounded-[12px] border-2 border-teal bg-white px-3 py-3"><p class="text-xs text-muted">45–60 min</p><p class="font-extrabold text-charcoal">Individual session</p></div>}
               {i === 3 && <div class="rounded-[12px] border-2 border-dashed border-gold bg-white px-3 py-3"><p class="text-xs text-muted">Week one</p><p class="font-extrabold text-charcoal">Family contact</p></div>}
