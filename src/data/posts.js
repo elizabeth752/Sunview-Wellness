@@ -1388,6 +1388,121 @@ export const posts = [
       { label: 'Substance Abuse and Mental Health Services Administration (SAMHSA). (2026b). How to Talk to Someone About Help for Mental Health and Substance Use. Find Support.', url: 'https://www.samhsa.gov/find-support/helping-someone/how-to-talk-to-someone-about-help' },
     ],
   },
+  {
+    slug: 'what-does-lean-do',
+    type: 'article',
+    title: 'What Does Lean Do? What’s in a Double Cup and Why It Can Stop Your Breathing',
+    seoTitle: 'What Does Lean Do? What’s in a Double Cup', // <title> only (≤60, answer 9.1)
+    dek: 'Lean, or purple drank, combines codeine and promethazine, two drugs that can each slow breathing. See what’s in a double cup, how mixing it with alcohol or pills raises the risk of overdose, and what parents can do if they find signs of it at home.',
+    metaDescription: 'Lean mixes codeine and promethazine, two drugs that can slow breathing. See what’s in a double cup, the overdose risks, and signs to watch for.',
+    date: '2026-12-02',
+    author: 'dana-martin', // slug in src/data/team.js — named as the article's author in the docx brief
+    category: 'Substance Use',
+    // Docx citation markers [1]-[8] converted to the site's (Author, Year) in-text style, mapped from the docx's
+    // own hyperlinks (not guessed from the Sources list order). The docx cites the FDA twice in 2025 (the
+    // prescribing-information label and the separate buycodeine.us warning letter), so letter suffixes in
+    // Sources-list order: label = 2025a, warning letter = 2025b. The two MedlinePlus/NLM sources carry different
+    // years (2026 drug info page, 2024 magazine article), so no suffix is needed there.
+    // Compliance: the docx's closing "We are in network with most major insurance plans, and we accept Medicaid"
+    // blanket claim is replaced with the site's standard sentence, matching is-ativan-addictive,
+    // what-is-a-functional-alcoholic and codependent-meaning. The docx's standalone mid-article "Check Coverage
+    // for Outpatient Opioid Treatment" CTA block is folded into the closing section instead of left as a one-off
+    // mid-body block, same precedent. Phone pulled from SITE, never the docx's stale (561) 269-3175.
+    // Interlinks: /what-we-treat/substance-use/opioids/, /programs/php/, /programs/iop/, /programs/evening-iop/,
+    // /programs/outpatient/, /therapies/cbt/, /therapies/inner-child-therapy/, /admissions/for-families/,
+    // /admissions/insurance/, /admissions/, /blog/xanax-side-effects/.
+    body: `
+<p>Lean, also called sizzurp or purple drank, is a drink usually made by mixing prescription cough syrup that contains codeine and promethazine with soda, and sometimes hard candy (Ware et al., 2024). Both codeine and promethazine can slow brain activity and breathing, and large amounts can be life-threatening. In national survey data, about 2 in 3 people who reported using lean were between the ages of 13 and 21 (Ware et al., 2024).</p>
+<p>This article explains what is in lean, how it affects the body, why mixing it with pills or alcohol increases the risk of overdose, and what parents can do if they find signs of it.</p>
+
+<h2>What Is Lean?</h2>
+<p>The ingredients and amounts in lean can vary, but most versions are based on a prescription cough syrup that combines two drugs: codeine and promethazine. Other names for lean include syrup, dirty sprite, and double cup (Ware et al., 2024).</p>
+
+<h3>What Is in Lean?</h3>
+<p><strong>Codeine</strong> is an opioid, the same class of drugs as morphine, oxycodone, and heroin. Doctors prescribe some opioids to relieve pain, and codeine is also used to suppress coughing (NIDA, 2021). In the body, part of the codeine is converted into morphine (FDA, 2025a).</p>
+<p><strong>Promethazine</strong> is an antihistamine, a type of medicine used to treat allergies. It is also used to prevent motion sickness and to sedate patients, which means making them sleepy and calm (MedlinePlus, 2026).</p>
+
+<h3>Can Teens Be Prescribed Promethazine With Codeine?</h3>
+<p>The U.S. Food and Drug Administration (FDA) label for promethazine with codeine states that it is not indicated for anyone under 18. The label also carries the FDA’s strongest warning, called a boxed warning, about addiction, misuse, and life-threatening breathing problems (FDA, 2025a).</p>
+<p>Teens and young adults who use lean may get the syrup from a family member’s prescription, which is why the FDA label tells patients not to share it and to protect it from theft or misuse (FDA, 2025a). Some websites also sell codeine syrups that are not FDA approved. In 2025, the FDA warned one online seller that the codeine syrup it listed under "promethazine codeine" had no FDA approval (FDA, 2025b). The Drug Enforcement Administration (DEA) also warns that drug sellers use social media apps to reach young people (DEA, 2026).</p>
+
+<h2>What Does Lean Do to Your Body?</h2>
+<p>Common effects of lean can include (NIDA, 2021; FDA, 2025a; MedlinePlus, 2026):</p>
+<ul>
+  <li><strong>Drowsiness and confusion.</strong> Codeine and promethazine can both cause sleepiness, mental clouding, and lightheadedness.</li>
+  <li><strong>A relaxed or euphoric feeling.</strong> Opioids such as codeine can make people feel very relaxed and happy, which is one reason they are misused.</li>
+  <li><strong>Dizziness and poor coordination.</strong> Promethazine can cause dizziness, blurred vision, and loss of coordination.</li>
+  <li><strong>Nausea and constipation.</strong> Opioids such as codeine can cause nausea and constipation.</li>
+  <li><strong>Slowed breathing.</strong> Both drugs can slow breathing, which is the most serious short-term risk.</li>
+</ul>
+<figure><img src="/images/blog/infographics/what-does-lean-do-body-effects.svg" width="1200" height="388" loading="lazy" alt="Common effects of lean: drowsiness and confusion; a relaxed or euphoric feeling; dizziness and poor coordination; nausea and constipation; and slowed breathing, the most serious short-term risk." /></figure>
+<p>Promethazine can also cause hallucinations, seizures, and uncontrollable movements (MedlinePlus, 2026).</p>
+
+<h3>Is Lean Addictive?</h3>
+<p>Lean can be addictive because codeine is an opioid. Repeated misuse of prescription opioids can lead to a substance use disorder (SUD), a medical condition that ranges from mild to severe. Addiction is the most severe form of SUD (NIDA, 2021).</p>
+<p>A person who is addicted to an opioid and stops using it can have withdrawal symptoms within a few hours. These may include muscle and bone pain, sleep problems, diarrhea, vomiting, cold flashes with goose bumps, and strong cravings (NIDA, 2021).</p>
+
+<h2>Why Lean Can Stop Your Breathing</h2>
+<p>During an opioid overdose, breathing often slows or stops. This reduces the amount of oxygen that reaches the brain and can lead to coma, permanent brain damage, or death (NIDA, 2021).</p>
+<p>Promethazine can add to this effect. The FDA warns that children may be especially sensitive to the combined breathing effects when promethazine is taken with codeine or other drugs that slow breathing (FDA, 2025a). Because the amount of each ingredient in lean can vary (Ware et al., 2024), it can be difficult to know how much codeine a drink contains.</p>
+
+<h3>What Happens When Lean Is Mixed With Pills or Alcohol?</h3>
+<p>The risk of overdose increases when lean is combined with other substances that slow the brain. The FDA warns that taking codeine with benzodiazepines, other sedating drugs, or alcohol may cause extreme sleepiness, slowed breathing, coma, and death (FDA, 2025a). Benzodiazepines are anxiety and sleep medicines such as <a href="/blog/xanax-side-effects/">Xanax</a>.</p>
+<p>Mixing lean with other substances appears to be common. In national survey data, most people who reported using lean had also used alcohol in the past year, and some people added other opioids or benzodiazepines to the drink (Ware et al., 2024).</p>
+
+<h3>What Are the Signs of an Overdose?</h3>
+<p>An overdose is a medical emergency. Signs can include (CDC, 2024):</p>
+<ul>
+  <li>Unconsciousness or not being able to wake up</li>
+  <li>Slow or shallow breathing, or choking, gurgling, or snoring sounds</li>
+  <li>Discolored lips or nails</li>
+  <li>Very small pupils that do not react to light</li>
+</ul>
+<figure><img src="/images/blog/infographics/what-does-lean-do-overdose-signs.svg" width="1200" height="374" loading="lazy" alt="Signs of an opioid overdose: unconsciousness or not being able to wake up; slow or shallow breathing, or choking, gurgling, or snoring sounds; discolored lips or nails; and very small pupils that do not react to light. Call 911 if you see these signs." /></figure>
+<p>If you think someone is overdosing, call 911. Naloxone (Narcan), a medicine that can reverse an opioid overdose, is available over the counter in all 50 states and can be given while you wait for help (CDC, 2024).</p>
+
+<h2>What to Do If You Find Signs of Lean</h2>
+<p>A purple or red residue in a cup or soda bottle does not prove that someone is using lean, since colored sodas and candy can leave similar stains. Other changes may also be worth noting, such as unusual sleepiness or confusion, or changes in sleep, friends, grades, or interest in favorite activities (NIDA, 2021; MedlinePlus, 2024).</p>
+<p>These steps may help you start the conversation (MedlinePlus, 2024):</p>
+<ul>
+  <li><strong>Keep conversations short and informal.</strong> Several brief conversations, such as during a car ride or at dinner, may feel less tense than one long talk.</li>
+  <li><strong>Describe what you noticed.</strong> Explain what you saw and why you are worried, then listen to your child.</li>
+  <li><strong>Make your position clear.</strong> Tell your child that you care about their health and do not approve of substance misuse.</li>
+  <li><strong>Agree on a code word.</strong> A code word your child can text you lets them ask for help or a ride without fear of getting in trouble.</li>
+</ul>
+<p>It may also help to check whether any cough syrups or other medicines at home are missing and to store medicines out of reach. Your child’s doctor can check for health effects and help you plan next steps. If your child is very drowsy, hard to wake, or breathing slowly, call 911 immediately (MedlinePlus, 2026; CDC, 2024).</p>
+
+<h2>How Lean Addiction Is Treated</h2>
+<p>Opioid use disorder is treatable, and care often combines medications with behavioral therapies (NIDA, 2021).</p>
+<p>Medications for opioid use disorder, including methadone, buprenorphine, and naltrexone, can ease withdrawal symptoms and cravings or block the effects of opioids (NIDA, 2021). A health care provider can help decide whether medication is a good fit.</p>
+<p>Behavioral therapies help people change their thoughts and behaviors around drug use. Examples include <a href="/therapies/cbt/">cognitive behavioral therapy (CBT)</a> and multidimensional family therapy, which was developed for adolescents and involves the family (NIDA, 2021). <a href="/programs/outpatient/">Outpatient programs</a> allow a person to receive this care while living at home.</p>
+
+<h2>Key Takeaways</h2>
+<ul>
+  <li>Lean, or sizzurp, is usually made from prescription cough syrup containing codeine, an opioid, and promethazine, an antihistamine.</li>
+  <li>Both drugs can slow breathing. Taking too much can lead to coma, brain damage, or death.</li>
+  <li>Mixing lean with alcohol, benzodiazepines, or other opioids may further increase the risk of overdose.</li>
+  <li>Lean can be addictive. Opioid use disorder can be treated with medication and therapy, including in outpatient care.</li>
+</ul>
+
+<h2>Outpatient Opioid Treatment for Young Adults in West Palm Beach</h2>
+<p>Sunview Wellness is a Joint Commission accredited outpatient program in West Palm Beach for adults 18 and older. Our <a href="/what-we-treat/substance-use/opioids/">opioid addiction treatment in West Palm Beach</a> includes <a href="/programs/php/">partial hospitalization</a>, day and <a href="/programs/evening-iop/">evening intensive outpatient</a>, and <a href="/programs/outpatient/">outpatient care</a>, so young adults can continue school or work during treatment. Medications such as buprenorphine and naltrexone are supported when a qualified provider prescribes them. With consent, a therapist contacts a family member in the first week, and <a href="/admissions/for-families/">families can stay involved</a> from there.</p>
+<p>Our PhD-led clinical team brings many years of combined experience and works psychodynamically, using <a href="/therapies/inner-child-therapy/">Inner Child Therapy</a> to address the emotions that substance use may be helping a person avoid.</p>
+<p>We’re in network with most major insurance carriers, including Florida Medicaid plans. Our <a href="/admissions/insurance/">admissions team can verify your benefits</a> at no cost and explain the next steps.</p>
+<p><a href="/admissions/"><strong>Talk to Admissions</strong></a></p>
+<p><strong>Call <a href="${SITE.phoneHref}">${SITE.phone}</a></strong></p>
+`,
+    sources: [
+      { label: 'Ware, O.D., et al. (2024). Codeine and Promethazine: Exploratory Study on "Lean" or "Sizzurp" Using National Survey Data and an Online Forum. PLOS ONE, 19(3), e0301024.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10962845/' },
+      { label: 'National Institute on Drug Abuse (NIDA). (2021). Prescription Opioids DrugFacts. DrugFacts.', url: 'https://nida.nih.gov/publications/drugfacts/prescription-opioids' },
+      { label: 'U.S. Food and Drug Administration (FDA). (2025a). Promethazine HCl and Codeine Phosphate Oral Solution: Prescribing Information. Drugs@FDA.', url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/008306Orig1s036lbl.pdf' },
+      { label: 'National Library of Medicine (NLM). (2026). Promethazine. MedlinePlus Drug Information.', url: 'https://medlineplus.gov/druginfo/meds/a682284.html' },
+      { label: 'Centers for Disease Control and Prevention (CDC). (2024). What to Do If You Think Someone Is Overdosing. Stop Overdose.', url: 'https://www.cdc.gov/stop-overdose/response/index.html' },
+      { label: 'National Library of Medicine (NLM). (2024). 8 Tips for Talking (and Listening) to Your Teens About Drugs and Alcohol. NIH MedlinePlus Magazine.', url: 'https://magazine.medlineplus.gov/article/8-tips-for-talking-and-listening-to-your-teens-about-drugs-and-alcohol' },
+      { label: 'U.S. Food and Drug Administration (FDA). (2025b). Warning Letter: www.buycodeine.us. Warning Letters.', url: 'https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/wwwbuycodeineus-702527-05052025' },
+      { label: 'U.S. Drug Enforcement Administration (DEA). (2026). DEA Detroit Field Division Raising Social Media Awareness as Students Return to School. Press Releases.', url: 'https://www.dea.gov/press-releases/2026/09/09/dea-detroit-field-division-raising-social-media-awareness-students-return' },
+    ],
+  },
 ];
 
 export const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));
