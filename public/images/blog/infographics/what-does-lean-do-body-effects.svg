@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 388" role="img" aria-labelledby="lbtitle lbdesc" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="lbtitle">Common effects of lean on the body</title>
+  <desc id="lbdesc">Five common effects of lean: drowsiness and confusion; a relaxed or euphoric feeling; dizziness and poor coordination; nausea and constipation; and slowed breathing, the most serious short-term risk.</desc>
+  <rect width="1200" height="388" fill="#FFFFFF"/>
+
+  <g font-size="15">
+    <g transform="translate(56,32)">
+      <rect width="1088" height="56" rx="10" fill="#F0FAFA"/>
+      <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
+      <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="60" y="34" font-weight="700" fill="#3E4444">Drowsiness and confusion</text>
+    </g>
+    <g transform="translate(56,96)">
+      <rect width="1088" height="56" rx="10" fill="#FFFFFF"/>
+      <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
+      <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="60" y="34" font-weight="700" fill="#3E4444">A relaxed or euphoric feeling</text>
+    </g>
+    <g transform="translate(56,160)">
+      <rect width="1088" height="56" rx="10" fill="#F0FAFA"/>
+      <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
+      <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="60" y="34" font-weight="700" fill="#3E4444">Dizziness and poor coordination</text>
+    </g>
+    <g transform="translate(56,224)">
+      <rect width="1088" height="56" rx="10" fill="#FFFFFF"/>
+      <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
+      <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="60" y="34" font-weight="700" fill="#3E4444">Nausea and constipation</text>
+    </g>
+    <g transform="translate(56,288)">
+      <rect width="1088" height="56" rx="10" fill="#F0FAFA"/>
+      <circle cx="30" cy="28" r="14" fill="#1F9E9E"/>
+      <path d="M22 28l5 6 10-13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="60" y="34" font-weight="700" fill="#3E4444">Slowed breathing, the most serious short-term risk</text>
+    </g>
+  </g>
+
+</svg>

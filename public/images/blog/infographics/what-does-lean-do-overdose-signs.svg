@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 374" role="img" aria-labelledby="lotitle lodesc" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="lotitle">Signs of an opioid overdose</title>
+  <desc id="lodesc">Signs of an opioid overdose: unconsciousness or not being able to wake up; slow or shallow breathing, or choking, gurgling, or snoring sounds; discolored lips or nails; and very small pupils that do not react to light. Call 911 if you see these signs.</desc>
+  <rect width="1200" height="374" fill="#FFFFFF"/>
+
+  <g font-size="15">
+    <g transform="translate(56,32)">
+      <rect width="1088" height="56" rx="10" fill="#FBEEEE"/>
+      <circle cx="30" cy="28" r="14" fill="#B3261E"/>
+      <path d="M30 20v10M30 34h.01" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <text x="60" y="34" font-weight="700" fill="#3E4444">Unconsciousness, or not being able to wake up</text>
+    </g>
+    <g transform="translate(56,96)">
+      <rect width="1088" height="56" rx="10" fill="#FFFFFF"/>
+      <circle cx="30" cy="28" r="14" fill="#B3261E"/>
+      <path d="M30 20v10M30 34h.01" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <text x="60" y="34" font-weight="700" fill="#3E4444">Slow or shallow breathing, or choking, gurgling, or snoring sounds</text>
+    </g>
+    <g transform="translate(56,160)">
+      <rect width="1088" height="56" rx="10" fill="#FBEEEE"/>
+      <circle cx="30" cy="28" r="14" fill="#B3261E"/>
+      <path d="M30 20v10M30 34h.01" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <text x="60" y="34" font-weight="700" fill="#3E4444">Discolored lips or nails</text>
+    </g>
+    <g transform="translate(56,224)">
+      <rect width="1088" height="56" rx="10" fill="#FFFFFF"/>
+      <circle cx="30" cy="28" r="14" fill="#B3261E"/>
+      <path d="M30 20v10M30 34h.01" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <text x="60" y="34" font-weight="700" fill="#3E4444">Very small pupils that do not react to light</text>
+    </g>
+  </g>
+
+  <text x="56" y="310" font-size="13" fill="#6B6C6C" font-style="italic">Call 911. Naloxone (Narcan) can reverse an opioid overdose and is available over the counter in all 50 states (CDC, 2024).</text>
+</svg>
