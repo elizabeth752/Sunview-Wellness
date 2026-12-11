@@ -25,7 +25,6 @@ interface Props {
 const {
   title,
   description,
-  image = '/images/brand/og-default.jpg',
   noindex = false,
   type = 'website',
   breadcrumbs = [],
@@ -33,7 +32,9 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const ogImage = image.startsWith('http') ? image : new URL(image, SITE.url).href;
+// Share image: the logo card on every page (elev8 rule: og:image = logo card, logo inside the centered square,
+// 1200x630). The `image` prop is accepted for compatibility and ignored.
+const ogImage = new URL('/images/brand/og-logo-card.jpg', SITE.url).href;
 
 // Structured data: ONE ld+json script per page, a single @graph of linked nodes (only what's visible on the page).
 // MedicalOrganization with only what's visible site-wide (header/footer): name, logo, address, telephone
@@ -53,7 +54,7 @@ const clinic = {
     height: 174,
     caption: SITE.name,
   },
-  image: `${SITE.url}/images/brand/og-default.jpg`,
+  image: `${SITE.url}/images/brand/og-logo-card.jpg`,
   telephone: SITE.schemaPhone,
   email: SITE.email,
   address: {
@@ -136,6 +137,9 @@ if(d.readyState==='complete')setTimeout(load,3000);else w.addEventListener('load
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name} logo`} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

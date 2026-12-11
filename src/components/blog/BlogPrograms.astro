@@ -1,0 +1,44 @@
+---
+/* Programs row (Recovery Reach format, mid-post). Sunview's programs with
+   their real schedules (src/data/site.js PROGRAMS + the IOP evening track and
+   psychiatry). Cards, no photos: the site uses brand graphics, not stock.
+   Sideways scroll on phones, grid on desktop. */
+const items = [
+  { title: 'Partial Hospitalization (PHP)', when: 'Mon–Fri · 9 AM – 1 PM', hours: '20 hours / week', href: '/programs/php/' },
+  { title: 'Intensive Outpatient (IOP)', when: '3 days a week · 9 AM – 1 PM', hours: '9–12 hours / week', href: '/programs/iop/' },
+  { title: 'Evening IOP', when: 'Mon, Wed, Thu · 6 – 9 PM', hours: 'Around work or school', href: '/programs/evening-iop/' },
+  { title: 'Outpatient Program (OP)', when: '1 day a week · 9 AM – 1 PM', hours: '4 hours / week', href: '/programs/outpatient/' },
+  { title: 'Psychiatry & Medication', when: 'Evaluation and medication management', hours: 'Alongside therapy', href: '/programs/psychiatry-medication-management/' },
+];
+---
+<aside class="spg not-prose" aria-labelledby="spg-title">
+  <p id="spg-title" class="spg-title">How we can help</p>
+  <p class="spg-lede">Outpatient treatment in West Palm Beach for substance use and mental health, while you live at home.</p>
+  <ul class="spg-row">
+    {items.map((p) => (
+      <li>
+        <a href={p.href} class="spg-card">
+          <strong>{p.title}</strong>
+          <span class="spg-when">{p.when}</span>
+          <span class="spg-hours">{p.hours}</span>
+          <em>About this program <span aria-hidden="true">→</span></em>
+        </a>
+      </li>
+    ))}
+  </ul>
+</aside>
+<style>
+  .spg { margin: 2.75rem 0; }
+  .spg-title { margin: 0 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.4vw, 28px); line-height: 1.2; color: var(--color-charcoal); }
+  .spg-lede { margin: 0 0 16px; font-size: 16px; line-height: 1.55; }
+  .spg-row { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 10px; margin: 0; list-style: none; }
+  @media (min-width: 640px) { .spg-row { grid-auto-columns: 42%; } }
+  @media (min-width: 1024px) { .spg-row { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; } }
+  .spg-row li { scroll-snap-align: start; margin: 0 !important; }
+  .spg-card { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px; background: var(--color-mist); border: 1px solid var(--color-line); border-top: 3px solid var(--color-gold); border-radius: var(--radius-card); text-decoration: none !important; transition: border-color .15s ease, box-shadow .15s ease; }
+  .spg-card:hover { border-color: var(--color-teal); box-shadow: 0 6px 18px rgba(18, 110, 110, .1); }
+  .spg-card strong { font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--color-teal); }
+  .spg-when { font-size: 15px; font-weight: 700; color: var(--color-charcoal); }
+  .spg-hours { font-size: 15px; color: var(--color-muted); }
+  .spg-card em { margin-top: auto; padding-top: 8px; font-style: normal; font-size: 15px; font-weight: 800; color: var(--color-teal); }
+</style>

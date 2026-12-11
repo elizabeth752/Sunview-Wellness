@@ -1,0 +1,34 @@
+---
+/* "Are you covered?" (Recovery Reach format, mid-post). One insurance
+   message on every site: "We Accept Most Major Insurance Companies" + the
+   logos, as plain proportional images (no links, no network wording). Same
+   plans, order and display widths as the rest of the site (site.js INSURANCE). */
+import { SITE, INSURANCE } from '../../data/site.js';
+---
+<aside class="scv not-prose" aria-labelledby="scv-title">
+  <p id="scv-title" class="scv-title">Are you covered?</p>
+  <p class="scv-msg">We Accept Most Major Insurance Companies</p>
+  <p class="scv-lede">Admissions can check your benefits before you start, so you know what your plan covers.</p>
+  <ul class="scv-logos">
+    {INSURANCE.map((i) => (
+      <li><img src={i.logo} alt={i.name} width={i.iw} height={i.ih} style={`width:${Math.round(i.w * 0.62)}px`} loading="lazy" decoding="async" /></li>
+    ))}
+  </ul>
+  <div class="scv-ctas">
+    <a href="/admissions/insurance/" class="btn-teal">Check my insurance</a>
+    <a href={SITE.phoneHref} class="btn-ghost">Call {SITE.phone}</a>
+  </div>
+</aside>
+<style>
+  .scv { margin: 2.75rem 0; background: var(--color-cream); border-radius: var(--radius-lg); padding: clamp(22px, 3.2vw, 32px); display: flex; flex-direction: column; gap: 12px; }
+  .scv-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.4vw, 28px); line-height: 1.2; color: var(--color-charcoal); }
+  .scv-msg { margin: 0; font-size: 18px; font-weight: 800; color: var(--color-teal); }
+  .scv-lede { margin: 0 0 6px; font-size: 16px; line-height: 1.55; }
+  .scv-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; }
+  @media (min-width: 560px) { .scv-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .scv-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .scv-logos li { margin: 0 !important; display: flex; align-items: center; justify-content: center; height: 72px; background: #fff; border-radius: var(--radius-md); padding: 10px 12px; }
+  .scv-logos img { max-width: 100%; max-height: 48px; height: auto; object-fit: contain; }
+  .scv-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .scv .btn-ghost { background: #fff; }
+</style>

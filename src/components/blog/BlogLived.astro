@@ -1,0 +1,29 @@
+---
+/* Lived-experience quote (Recovery Reach format). A Google review shown
+   verbatim from src/data/reviews.js (same pool and rotation the post used in
+   its sidebar: featured reviews up to 450 characters). Never edit the text. */
+import { REVIEWS, GBP_URL } from '../../data/reviews.js';
+interface Props { index: number }
+const { index } = Astro.props;
+const pool = REVIEWS.filter((r) => r.featured && r.text.length <= 450);
+const r = pool[index % pool.length];
+---
+<figure class="slv not-prose">
+  <svg class="slv-mark" width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15.6C0 6.9 4.6 1.7 13.2 0l1.6 3.5C9.7 5 7.4 8 7.2 12H14v14H0Zm19 0V15.6C19 6.9 23.6 1.7 32.2 0l1.6 3.5C28.7 5 26.4 8 26.2 12H33v14H19Z" fill="currentColor" /></svg>
+  <blockquote><p>{r.text}</p></blockquote>
+  <figcaption>
+    <span class="slv-stars" role="img" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}</span>
+    <strong>{r.author}</strong>
+    <a href={GBP_URL} target="_blank" rel="noopener">Google review<span class="sr-only"> (opens in a new tab)</span></a>
+  </figcaption>
+</figure>
+<style>
+  .slv { margin: 2.75rem 0; padding: 26px 28px; background: var(--color-mist); border-left: 4px solid var(--color-gold); border-radius: var(--radius-card); display: flex; flex-direction: column; gap: 14px; }
+  .slv-mark { color: var(--color-teal); }
+  .slv blockquote { margin: 0; padding: 0; border: 0; }
+  .slv blockquote p { margin: 0; font-family: var(--font-display); font-size: clamp(19px, 2vw, 22px); line-height: 1.5; color: var(--color-charcoal); }
+  .slv figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 15px; }
+  .slv-stars { color: #B7791F; letter-spacing: 2px; }
+  .slv figcaption strong { color: var(--color-charcoal); }
+  .slv figcaption a { color: var(--color-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+</style>

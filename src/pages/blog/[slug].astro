@@ -1,5 +1,14 @@
 ---
-// Post template (/blog/{slug}/), per docs/content/SOP-Blog-Post-Author-Templates.md §2.
+// Post template (/blog/{slug}/), per docs/content/SOP-Blog-Post-Author-Templates.md §2, updated to the
+// Recovery Reach blog format (https://recoveryreach.com/behavioral-health-blog-writing; ClickUp 1dfm34ych7v,
+// same layout as the other elev8 builds in Sunview's brand). Order: banner (author + clinical reviewer, dates)
+// → sticky sidebar (table of contents with the active section, Talk to admissions, related) / ToC drawer on
+// phones → Listen → Key Takeaways → body, with the next-step quiz after the 1st H2 section, a Google review +
+// programs row after the 2nd and "Are you covered?" after the 3rd → Talk to admissions CTA with a "Getting
+// ready" checklist → FAQ → numbered Sources (inline citations) → Share → education/911/988 notes → author
+// mini-card (phones) → Latest articles. Body copy is never edited: citations are added at render time from
+// src/data/blogExtras.js (src/lib/blogFormat.mjs). Takeaways and FAQs are written only from each post's text.
+// Not used for lack of client material (never invented): staff expert quotes, videos, data charts.
 // Banner (Home hero look, no form): breadcrumb, H1, then author (left) and category · date · Share on (right).
 // Body ≥1024px: article + sticky sidebar (ToC from the article's H2s, mini CTA, insurance carousel, one Google
 // review, related posts). <1024px: no sidebar; a "Table of contents" button opens a drawer; the call CTA is the
@@ -15,14 +24,19 @@ import Icon from '../../components/Icon.astro';
 import Avatar from '../../components/Avatar.astro';
 import PostCard from '../../components/PostCard.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
-import InsuranceCarousel from '../../components/InsuranceCarousel.astro';
-import ReviewCard from '../../components/ReviewCard.astro';
+import BlogListen from '../../components/blog/BlogListen.astro';
+import BlogQuiz from '../../components/blog/BlogQuiz.astro';
+import BlogPrograms from '../../components/blog/BlogPrograms.astro';
+import BlogCovered from '../../components/blog/BlogCovered.astro';
+import BlogLived from '../../components/blog/BlogLived.astro';
+import { EXTRAS } from '../../data/blogExtras.js';
+import { addCitations, citeMarks } from '../../lib/blogFormat.mjs';
+import '../../styles/sv-blog.css';
 import TocList from '../../components/toc/TocList.astro';
 import TocDrawer from '../../components/toc/TocDrawer.astro';
-import { SITE } from '../../data/site.js';
-import { REVIEWS } from '../../data/reviews.js';
+import { SITE, REVIEWERS } from '../../data/site.js';
 import {
-  posts, formatDate, postAuthor, postUrl, postOgImage, postUpdated,
+  posts, formatDate, postAuthor, postUrl, postUpdated, readTime,
   latestPosts, relatedPosts, categoryColor, durationIso,
 } from '../../data/posts.js';
 
@@ -34,7 +48,20 @@ const { post, index } = Astro.props;
 const url = new URL(postUrl(post), SITE.url).href;
 const author = postAuthor(post);
 const authorUrl = new URL(author.href, SITE.url).href;
-const ogImage = postOgImage(post);
+// Clinical reviewer: Dana Martin, Clinical Director (the site's reviewer, site.js REVIEWERS). On her own posts
+// the byline reads "Written and clinically reviewed by".
+const reviewer = REVIEWERS.dana;
+const sameAsAuthor = author.href === reviewer.href;
+const extra = EXTRAS[post.slug] ?? { cites: [], takeaways: [], faqs: [], ready: [] };
+const nSources = post.sources?.length ?? 0;
+const cited = addCitations(post.body, extra.cites.filter((c: { n: number }) => c.n >= 1 && c.n <= nSources));
+// Key Takeaways: every post has its own "Key Takeaways" H2 section near the end. The format puts takeaways at the
+// top, so that section is moved (not rewritten) into the box under Listen. Posts without one fall back to
+// blogExtras takeaways, if any.
+const ktRe = /<h2>\s*Key Takeaways\s*<\/h2>([\s\S]*?)(?=<h2>|$)/i;
+const ktMatch = cited.html.match(ktRe);
+const ktOwn: string | null = ktMatch ? ktMatch[1].trim() : null;
+const takeaways = ktOwn ? [] : extra.takeaways.map((t: string) => citeMarks(t, nSources));
 // <title> ≤60 chars (answer 9.1): seoTitle when the article title itself is too long; otherwise the
 // article title plus the longest brand suffix that fits. The visible H1 always uses post.title.
 const metaTitle =
@@ -55,17 +82,24 @@ const cardBio = excerpt(60);
 const slugify = (s: string) =>
   s.replace(/<[^>]+>/g, '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-');
 const toc: { id: string; text: string }[] = [];
-const body: string = post.body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_: string, inner: string) => {
+const body: string = (ktOwn ? cited.html.replace(ktRe, '') : cited.html).replace(/<h2>([\s\S]*?)<\/h2>/g, (_: string, inner: string) => {
       let id = slugify(inner);
       while (toc.some((t) => t.id === id)) id += '-2';
       toc.push({ id, text: inner.replace(/<[^>]+>/g, '') });
       return `<h2 id="${id}" tabindex="-1" class="toc-target">${inner}</h2>`;
     });
-const hasToc = toc.length >= 2;
+const tocAll = [...toc, ...(extra.faqs.length ? [{ id: 'faq', text: 'Frequently asked questions' }] : []), ...(nSources ? [{ id: 'sources', text: 'Sources' }] : [])];
+const hasToc = tocAll.length >= 2;
 
-// One verbatim Google review: the featured short ones, alternating by post
-const reviewPool = REVIEWS.filter((r) => r.featured && r.text.length <= 450);
-const review = reviewPool[index % reviewPool.length];
+// Body split into the intro + one chunk per H2, so the format's blocks can sit between sections.
+const cuts = [...body.matchAll(/<h2 /g)].map((m) => m.index!);
+const intro = cuts.length ? body.slice(0, cuts[0]) : body;
+const sections = cuts.map((c, i) => body.slice(c, cuts[i + 1] ?? body.length));
+const n = sections.length;
+// Block k (0 quiz, 1 review + programs, 2 covered) goes after section pos(k).
+const pos = (k: number) => (n >= 4 ? k + 1 : Math.max(1, Math.ceil(((k + 1) * n) / 4)));
+const after = (i: number) => [0, 1, 2].filter((k) => pos(k) === i);
+
 
 const schemaNode: Record<string, unknown> = {
   '@type': 'BlogPosting',
@@ -73,7 +107,7 @@ const schemaNode: Record<string, unknown> = {
   isPartOf: { '@id': `${SITE.url}/blog/#blog` },
   headline: post.title,
   description: post.metaDescription ?? post.dek,
-  image: new URL(ogImage, SITE.url).href,
+  image: new URL('/images/brand/og-logo-card.jpg', SITE.url).href, // logo card, same as og:image
   datePublished: post.date,
   dateModified: postUpdated(post),
   author: { '@type': 'Person', '@id': `${authorUrl}#person`, name: author.name, url: authorUrl, jobTitle: author.title },
@@ -106,6 +140,8 @@ const pageNode = {
   description: post.metaDescription ?? post.dek,
   isPartOf: { '@id': `${SITE.url}/#website` },
   breadcrumb: { '@id': `${url}#breadcrumb` },
+  lastReviewed: postUpdated(post),
+  reviewedBy: { '@type': 'Person', name: reviewer.name, jobTitle: reviewer.role, url: new URL(reviewer.href, SITE.url).href },
   inLanguage: 'en-US',
 };
 
@@ -121,6 +157,7 @@ body.replace(/<h2[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2|$)/g, (_m: string, headi
   if (question.endsWith('?') && firstP) faqQuestions.push({ name: question, text: strip(firstP[1]) });
   return '';
 });
+faqQuestions.push(...extra.faqs.map((f: { q: string; a: string }) => ({ name: f.q, text: f.a })));
 const faqNode = faqQuestions.length
   ? {
       '@type': 'FAQPage',
@@ -158,7 +195,6 @@ const cardCls = 'rounded-[var(--radius-card)] bg-white p-6';
 <Base
   title={metaTitle}
   description={post.metaDescription ?? post.dek}
-  image={ogImage}
   type="article"
   breadcrumbs={crumbs}
   schema={[pageNode, schemaNode, blogNode, ...(faqNode ? [faqNode] : []), ...imageNodes]}
@@ -175,6 +211,9 @@ const cardCls = 'rounded-[var(--radius-card)] bg-white p-6';
           <p class="text-[15px] leading-snug text-white/85 lg:text-sm xl:text-[15px]">
             <a href={author.href} class="font-bold text-white hover:underline">{author.name}</a><span class="hidden font-bold text-white lg:inline">, {author.creds}</span><span aria-hidden="true"> · </span><span class="whitespace-nowrap">{author.role}</span>
           </p>
+          {sameAsAuthor
+            ? <p class="mt-1 text-sm font-bold text-white">Written and clinically reviewed by {author.name}</p>
+            : <p class="mt-1 text-sm text-white/90">Clinically reviewed by <a href={reviewer.href} class="font-bold text-white hover:underline">{reviewer.name}, {reviewer.creds}</a><span aria-hidden="true"> · </span>{reviewer.role}</p>}
           <p class="mt-1 hidden text-sm leading-[1.55] text-white/90 lg:line-clamp-2">{bylineBio}</p>
           <a href={author.href} class="mt-1 hidden items-center gap-1 text-[13px] font-extrabold text-white underline decoration-gold decoration-2 underline-offset-4 hover:decoration-white lg:inline-flex" aria-label={`Read more about ${author.name}`}>Read more <span aria-hidden="true">→</span></a>
         </div>
@@ -185,6 +224,7 @@ const cardCls = 'rounded-[var(--radius-card)] bg-white p-6';
           <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full" style={`background:${categoryColor(post.category).accent}`} aria-hidden="true"></span><span class="sr-only">Category: </span>{post.category}</span>
           <span aria-hidden="true" class="text-white/60">·</span>
           <span><span class="sr-only">Published </span><time datetime={post.date}>{formatDate(post.date)}</time></span>
+          {postUpdated(post) !== post.date && <><span aria-hidden="true" class="text-white/60">·</span><span>Updated <time datetime={postUpdated(post)}>{formatDate(postUpdated(post))}</time></span></>}
         </p>
         <ShareLinks url={url} title={post.title} tone="dark" class="sv-banner-share" />
       </div>
@@ -202,7 +242,7 @@ const cardCls = 'rounded-[var(--radius-card)] bg-white p-6';
   {/* <1024px: table of contents drawer trigger (closed by default) */}
   {hasToc && (
     <div class="border-b border-line bg-white lg:hidden">
-      <TocDrawer items={toc} class="container-x py-3" />
+      <TocDrawer items={tocAll} class="container-x py-3" />
     </div>
   )}
 
@@ -219,16 +259,64 @@ const cardCls = 'rounded-[var(--radius-card)] bg-white p-6';
             </div>
           )}
 
-          <div class="prose-sv sv-article" set:html={body} />
+          <BlogListen minutes={readTime(post) ?? 5} />
+
+          {ktOwn
+            ? <div class="sv-take"><p class="sv-box-title">Key takeaways</p><Fragment set:html={ktOwn} /></div>
+            : takeaways.length > 0 && (
+              <div class="sv-take">
+                <p class="sv-box-title">Key takeaways</p>
+                <ul>{takeaways.map((t: string) => <li set:html={t} />)}</ul>
+              </div>
+            )}
+
+          <div class="prose-sv sv-article">
+            <Fragment set:html={intro} />
+            {n === 0 && <><BlogQuiz /><BlogLived index={index + 1} /><BlogPrograms /><BlogCovered /></>}
+            {sections.map((sec, i) => (
+              <>
+                <Fragment set:html={sec} />
+                {after(i + 1).map((k) => k === 0 ? <BlogQuiz /> : k === 1 ? <><BlogLived index={index + 1} /><BlogPrograms /></> : <BlogCovered />)}
+              </>
+            ))}
+          </div>
+
+          {/* Talk to admissions, with what to have ready for the call */}
+          <aside class="sv-closing" aria-labelledby="closing-title">
+            <p id="closing-title" class="sv-closing-title">Questions about treatment? Talk with our admissions team.</p>
+            {extra.ready.length > 0 && (
+              <div class="sv-ready">
+                <p class="sv-ready-title">Getting ready for the call</p>
+                <p class="sv-ready-lede">Having these answers ready helps our team recommend the right level of care faster:</p>
+                <ul>{extra.ready.map((r: string) => <li>{r}</li>)}</ul>
+              </div>
+            )}
+            <div class="flex flex-wrap gap-3">
+              <a href={SITE.phoneHref} class="btn-sun"><Icon name="phone" class="h-4 w-4" />Call {SITE.phone}</a>
+              <a href="/admissions/insurance/" class="btn-ghost">Check my insurance</a>
+            </div>
+          </aside>
+
+          {extra.faqs.length > 0 && (
+            <section class="sv-faq" aria-labelledby="faq">
+              <h2 id="faq" tabindex="-1" class="toc-target">Frequently asked questions</h2>
+              {extra.faqs.map((f: { q: string; a: string }) => (
+                <details class="sv-faq-item">
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </section>
+          )}
 
           {/* End of article: Sources · Share on · author mini-card (<1024px) */}
           <div class="mt-12 space-y-8 border-t border-line pt-8">
             {post.sources?.length > 0 && (
-              <section aria-labelledby="sources-title">
-                <h2 id="sources-title" class="font-sans text-[13px] font-extrabold uppercase tracking-[0.08em] text-muted">Sources</h2>
+              <section id="sources" class="sv-sources toc-target" tabindex="-1" aria-labelledby="sources-title">
+                <h2 id="sources-title" class="sv-box-title">Sources</h2>
                 <ol class="mt-3 list-decimal space-y-2 pl-5 text-[15px] leading-relaxed marker:font-bold marker:text-teal">
-                  {post.sources.map((s: { label: string; url?: string }) => (
-                    <li>{s.url
+                  {post.sources.map((s: { label: string; url?: string }, i: number) => (
+                    <li id={`src-${i + 1}`}>{s.url
                       ? <a href={s.url} target="_blank" rel="nofollow noopener" class="font-semibold text-teal underline decoration-teal-light decoration-2 underline-offset-4 hover:text-teal-light">{s.label}</a>
                       : s.label}</li>
                   ))}
@@ -236,6 +324,10 @@ const cardCls = 'rounded-[var(--radius-card)] bg-white p-6';
               </section>
             )}
             <ShareLinks url={url} title={post.title} />
+            <div class="sv-notes">
+              <p>This article is for general education and doesn’t replace an individual medical or clinical evaluation. Everyone’s situation is different; a conversation with our admissions team is the fastest way to know what applies to you.</p>
+              <p>If you or someone you care about is in immediate danger, call 911. For a mental health crisis, call or text 988.</p>
+            </div>
             <aside class="flex flex-col gap-5 rounded-[var(--radius-card)] bg-cream p-6 sm:flex-row sm:p-8 lg:hidden" aria-label="About the author" data-author-card>
               <Avatar person={author} class="h-[65px] w-[65px]" text="text-xl" />
               <div class="min-w-0">
@@ -252,11 +344,6 @@ const cardCls = 'rounded-[var(--radius-card)] bg-white p-6';
         {/* <1024px: sidebar blocks after the article, before the CTA */}
         <div class="mt-12 grid gap-6 md:grid-cols-2 lg:hidden">
           <div class:list={[cardCls, 'md:col-span-2']}>
-            <span class={label}>Insurance we accept</span>
-            <InsuranceCarousel class="mt-3" />
-          </div>
-          <div class={cardCls}><ReviewCard review={review} /></div>
-          <div class={cardCls}>
             <span class={label}>Related articles</span>
             <ul class="sv-related mt-3">{related.map((p) => <li><a href={postUrl(p)}>{p.title}</a></li>)}</ul>
           </div>
@@ -268,19 +355,14 @@ const cardCls = 'rounded-[var(--radius-card)] bg-white p-6';
         <div class="space-y-5">
           {hasToc && (
             <nav class={cardCls} aria-labelledby="toc-title">
-              <span id="toc-title" class={label}>In this article</span>
-              <TocList items={toc} class="mt-3" />
+              <span id="toc-title" class="sv-box-title">In this article</span>
+              <TocList items={tocAll} class="mt-3" />
             </nav>
           )}
           <div class="rounded-[var(--radius-card)] bg-teal p-6 text-white">
             <p class="font-display text-xl font-bold leading-snug text-white">Questions about treatment? Talk with our admissions team.</p>
             <a href={SITE.phoneHref} class="btn-sun mt-4 w-full"><Icon name="phone" class="h-4 w-4" />Call {SITE.phone}</a>
           </div>
-          <div class={cardCls}>
-            <span class={label}>Insurance we accept</span>
-            <InsuranceCarousel class="mt-2" />
-          </div>
-          <div class={cardCls}><ReviewCard review={review} /></div>
           <div class={cardCls}>
             <span class={label}>Related articles</span>
             <ul class="sv-related mt-3">{related.map((p) => <li><a href={postUrl(p)}>{p.title}</a></li>)}</ul>

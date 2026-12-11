@@ -1,0 +1,111 @@
+---
+/* Next-step quiz (Recovery Reach format, after the first section). Three
+   questions, then a matching Sunview program and what happens with their
+   insurance. Runs in the browser only: answers are never stored or sent.
+   Insurance wording is positive only ("We accept most major insurance
+   companies"), never in or out of network. Sunview is outpatient: PHP, IOP,
+   evening IOP, OP and psychiatry; the Clinical Director recommends the level
+   of care after a pre-screening assessment. */
+import { SITE } from '../../data/site.js';
+const Q = [
+  { k: 'sub', q: 'What are you dealing with?', o: [['alcohol', 'Alcohol'], ['opioids', 'Opioids or fentanyl'], ['stimulants', 'Cocaine or other stimulants'], ['benzos', 'Benzos or prescription pills'], ['mental', 'Depression, anxiety or trauma'], ['both', 'Substance use and mental health']] },
+  { k: 'care', q: 'What kind of care fits your life right now?', o: [['unsure', 'I’m not sure yet'], ['php', 'Weekday mornings, most structure (PHP)'], ['iop', 'A few mornings a week (IOP)'], ['evening', 'Evenings, around work (Evening IOP)'], ['op', 'One day a week (Outpatient)'], ['psych', 'Psychiatry and medication']] },
+  { k: 'ins', q: 'What insurance do you have?', o: [['Aetna', 'Aetna'], ['Florida Blue', 'Florida Blue'], ['Cigna', 'Cigna'], ['UnitedHealthcare', 'UnitedHealthcare'], ['Humana', 'Humana'], ['other', 'Another plan, or I’m not sure']] },
+] as const;
+---
+<aside class="sq not-prose" data-sq aria-labelledby="sq-title">
+  <div class="sq-head">
+    <p id="sq-title" class="sq-title">Find your next step</p>
+    <p class="sq-lede">Answer three questions and we’ll point you to the program that fits. Your answers stay on this page.</p>
+  </div>
+  {Q.map((s, i) => (
+    <fieldset class="sq-step" data-step={i} hidden={i > 0}>
+      <legend><span class="sq-n">Question {i + 1} of 3</span>{s.q}</legend>
+      <div class="sq-opts">
+        {s.o.map(([v, l]) => (
+          <label class="sq-opt"><input type="radio" name={`sq-${s.k}`} value={v} data-k={s.k} /><span>{l}</span></label>
+        ))}
+      </div>
+      {i > 0 && <button type="button" class="sq-back" data-back>&larr; Back</button>}
+    </fieldset>
+  ))}
+  <div class="sq-result" data-result hidden aria-live="polite">
+    <p class="sq-title">Your next step</p>
+    <a class="sq-prog" data-prog href="/programs/"><strong data-prog-name></strong><span data-prog-body></span></a>
+    <p class="sq-ins" data-ins></p>
+    <div class="sq-ctas">
+      <a href={SITE.phoneHref} class="btn-sun">Call {SITE.phone}</a>
+      <a href="/admissions/insurance/" class="sq-ghost">Check my insurance</a>
+    </div>
+    <button type="button" class="sq-back" data-restart>Start over</button>
+  </div>
+</aside>
+
+<script>
+  const PROG: Record<string, [string, string, string]> = {
+    php: ['Partial Hospitalization (PHP)', '/programs/php/', 'Monday to Friday, 9 AM to 1 PM: about 20 hours a week of group and individual therapy while you live at home.'],
+    iop: ['Intensive Outpatient (IOP)', '/programs/iop/', 'Three mornings a week, 9 AM to 1 PM, so treatment fits around the rest of your week.'],
+    evening: ['Evening IOP', '/programs/evening-iop/', 'Monday, Wednesday and Thursday, 6 to 9 PM, for people who work or study during the day.'],
+    op: ['Outpatient Program (OP)', '/programs/outpatient/', 'One day a week, 9 AM to 1 PM: step-down care while life gets back to normal.'],
+    psych: ['Psychiatry & Medication', '/programs/psychiatry-medication-management/', 'Psychiatric evaluation and medication management alongside therapy.'],
+    levels: ['Compare levels of care', '/programs/', 'PHP, IOP or outpatient: our Clinical Director reviews your assessment and recommends the level of care that fits.'],
+  };
+  document.querySelectorAll<HTMLElement>('[data-sq]').forEach((root) => {
+    const steps = [...root.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+    const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const ans: Record<string, string> = {};
+    let at = 0;
+    const show = (i: number) => { steps.forEach((s, j) => (s.hidden = j !== i)); result.hidden = i < steps.length; };
+    root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((inp) => inp.addEventListener('change', () => {
+      ans[inp.dataset.k!] = inp.value;
+      at = Math.min(at + 1, steps.length);
+      if (at === steps.length) render();
+      show(at);
+      (at < steps.length ? steps[at].querySelector('input') : result.querySelector('a'))?.focus({ preventScroll: true });
+    }));
+    root.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => { at = Math.max(0, at - 1); show(at); }));
+    root.querySelector('[data-restart]')!.addEventListener('click', () => {
+      at = 0; root.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false)); show(0);
+    });
+    function render() {
+      const [name, href, body] = PROG[ans.care === 'unsure' ? 'levels' : ans.care];
+      const a = root.querySelector<HTMLAnchorElement>('[data-prog]')!;
+      a.href = href;
+      root.querySelector('[data-prog-name]')!.textContent = name;
+      root.querySelector('[data-prog-body]')!.textContent = body;
+      const ins = ans.ins;
+      root.querySelector('[data-ins]')!.textContent = ins && ins !== 'other'
+        ? `We accept most major insurance companies, and ${ins} is one of the plans we work with. Admissions can check your benefits before you start.`
+        : 'We accept most major insurance companies. Admissions can check your plan’s benefits before you start.';
+    }
+  });
+</script>
+
+<style>
+  .sq { margin: 2.75rem 0; background: var(--color-teal); color: #fff; border-radius: var(--radius-lg); padding: clamp(22px, 3.2vw, 34px); display: flex; flex-direction: column; gap: 20px; }
+  .sq-head { display: flex; flex-direction: column; gap: 8px; }
+  .sq-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.4vw, 28px); line-height: 1.2; color: #fff; }
+  .sq-lede { margin: 0; font-size: 16px; line-height: 1.55; color: #E3F2F2; }
+  .sq-step { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .sq-step[hidden], .sq-result[hidden] { display: none; }
+  .sq-step legend { padding: 0; margin-bottom: 12px; font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.3; color: #fff; display: flex; flex-direction: column; gap: 4px; }
+  .sq-n { font-family: var(--font-sans); font-size: 14px; font-weight: 800; color: var(--color-sun); }
+  .sq-opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (min-width: 560px) { .sq-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sq-opt { position: relative; cursor: pointer; }
+  .sq-opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .sq-opt span { display: flex; align-items: center; min-height: 50px; padding: 10px 16px; border-radius: var(--radius-md); background: rgba(255, 255, 255, .08); border: 1.5px solid rgba(255, 255, 255, .3); font-size: 16px; font-weight: 700; line-height: 1.3; color: #fff; transition: background .15s ease, border-color .15s ease; }
+  .sq-opt:hover span { border-color: var(--color-sun); }
+  .sq-opt input:focus-visible + span { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+  .sq-opt input:checked + span { background: #fff; color: var(--color-teal); border-color: #fff; }
+  .sq-back { align-self: flex-start; background: none; border: 0; padding: 4px 0; font-size: 15px; font-weight: 700; color: #E3F2F2; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .sq-result { display: flex; flex-direction: column; gap: 14px; }
+  .sq-prog { display: flex; flex-direction: column; gap: 4px; background: #fff; border-radius: var(--radius-md); padding: 16px 18px; text-decoration: none !important; }
+  .sq-prog strong { font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--color-teal); }
+  .sq-prog span { font-size: 16px; line-height: 1.5; color: var(--color-charcoal); font-weight: 400; }
+  .sq-ins { margin: 0; font-size: 16px; line-height: 1.55; color: #fff; }
+  .sq-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  /* Outline buttons get a white fill on colored grounds (client request 2026-09-22). */
+  .sq-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 2px solid #fff; background: #fff; color: var(--color-teal) !important; font-weight: 800; text-decoration: none !important; }
+  .sq-ghost:hover { background: var(--color-mist); }
+</style>
