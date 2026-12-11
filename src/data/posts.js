@@ -1503,6 +1503,242 @@ export const posts = [
       { label: 'U.S. Drug Enforcement Administration (DEA). (2026). DEA Detroit Field Division Raising Social Media Awareness as Students Return to School. Press Releases.', url: 'https://www.dea.gov/press-releases/2026/09/09/dea-detroit-field-division-raising-social-media-awareness-students-return' },
     ],
   },
+  {
+    slug: 'stay-sober-during-the-holidays',
+    type: 'article',
+    title: 'How to Stay Sober During the Holidays',
+    seoTitle: 'How to Stay Sober During the Holidays', // <title> only (≤60, answer 9.1)
+    dek: 'Holiday parties, family meals, and end-of-year stress can make recovery harder to protect. Here are practical ways to manage triggers, turn down a drink, and plan a sober Thanksgiving and Christmas.',
+    metaDescription: 'Practical ways to stay sober during the holidays: manage triggers and cravings, turn down a drink, plan ahead, and know what to do after a slip.',
+    date: '2026-12-10',
+    author: 'dana-martin', // slug in src/data/team.js — prescribed as the article's author in the docx brief
+    category: 'Substance Use',
+    // Docx citation markers [1]-[6] converted to the site's (Author, Year) in-text style, mapped from the docx's
+    // own hyperlinks (document.xml.rels), not guessed from the Sources list order. Three citations share NIAAA's
+    // Rethinking Drinking tool in 2022, so letter suffixes in Sources-list order: "How to Stop Alcohol Cravings" =
+    // 2022a, "Building Your Drink Refusal Skills" = 2022b, "Recovering From a Drinking Episode..." = 2022c. The
+    // NIAAA Director's Blog post is a separate 2024 source, no suffix needed.
+    // Compliance: the docx's closing "we are in network with most major insurance plans, including Medicaid"
+    // blanket claim is replaced with the site's standard sentence, matching codependent-meaning and what-does-lean-do.
+    // Phone pulled from SITE, never the docx's stale (561) 269-3175.
+    // Cannibalization check (2026-12-10): no existing post covers holiday relapse-prevention for the person in
+    // recovery themselves — physical-signs-of-alcoholism is about noticing signs in someone else, a different
+    // angle, already cross-linked there. Genuine new topic, not a fold.
+    // Interlinks: /what-we-treat/substance-use/, /programs/php/, /programs/iop/, /programs/outpatient/,
+    // /programs/evening-iop/, /therapies/inner-child-therapy/, /admissions/insurance/, /admissions/,
+    // /blog/what-does-lean-do/.
+    body: `
+<p>The holiday season can bring more social events, more alcohol, and more stress than other times of year. In a 2025 national poll, 41% of U.S. adults said they expected more holiday-related stress than the year before, with grief, family conflict, and loneliness among the most common concerns (American Psychiatric Association, 2025).</p>
+<p>For people in recovery, these pressures may increase the risk of returning to alcohol or drug use. This article covers practical strategies for managing triggers and cravings, turning down a drink, planning a sober Thanksgiving and Christmas, and what to do after a slip.</p>
+
+<h2>Tips for Staying Sober During the Holidays</h2>
+<p>Alcohol is often more present than usual during the holidays, and stress, loneliness, and isolation can lead some people to drink more (NIAAA, 2024). Planning ahead can make these situations easier to manage. These strategies may help:</p>
+<ul>
+  <li><strong>Make a plan before each event.</strong> Decide how you will get there and back and when you will leave. Planning your exit in advance can help if the urge to drink becomes too strong (NIAAA, 2022a).</li>
+  <li><strong>Keep an alcohol-free drink in hand.</strong> Having a drink without alcohol with you at all times is one way to resist pressure to drink (NIAAA, 2022b).</li>
+  <li><strong>Bring sober support.</strong> Ask a trusted friend to come with you, or keep someone on standby for a phone call (NIAAA, 2022a).</li>
+  <li><strong>Keep your recovery routine.</strong> Schedule therapy sessions, support group meetings, meals, and sleep ahead of time so busy holiday plans do not push them aside.</li>
+  <li><strong>Limit time in high-risk settings.</strong> You can skip an event, arrive late, or leave early. Turning down an invitation now does not have to mean turning it down forever (NIAAA, 2022a).</li>
+  <li><strong>Tell people what you need.</strong> Let close family members know you are not drinking. Hosts can help by offering alcohol-free options and supporting guests who choose not to drink (NIAAA, 2024).</li>
+</ul>
+<figure><img src="/images/blog/infographics/stay-sober-holidays-tips-checklist.svg" width="1200" height="520" loading="lazy" alt="Six ways to stay sober during the holidays: make a plan before each event; keep an alcohol-free drink in hand; bring sober support; keep your recovery routine; limit time in high-risk settings; and tell people what you need." /></figure>
+
+<h2>How to Manage Holiday Triggers and Cravings</h2>
+<p>A trigger is anything that sets off an urge to drink or use. Stress cues linked to past drug use, such as certain people, places, things, and moods, are among the most common triggers for relapse (NIDA, 2020).</p>
+
+<h3>What Are Common Holiday Triggers?</h3>
+<p>There are two main types of triggers (NIAAA, 2022a):</p>
+<ul>
+  <li><strong>External triggers.</strong> People, places, and situations that offer chances to drink or remind you of drinking, such as office parties, family gatherings, or friends you used to drink with.</li>
+  <li><strong>Internal triggers.</strong> Thoughts, emotions, or physical sensations, such as excitement, frustration, tension, or a headache.</li>
+</ul>
+
+<h3>How Can You Get Through a Craving?</h3>
+<p>Urges to drink are usually short-lived and tend to pass. When an urge comes, these approaches may help (NIAAA, 2022a):</p>
+<ul>
+  <li><strong>Remind yourself why you stopped.</strong> Keep a short list of your reasons on your phone so you can read it quickly.</li>
+  <li><strong>Call someone you trust.</strong> Talking through an urge with a sober friend or sponsor may make it easier to manage.</li>
+  <li><strong>Change your activity.</strong> Take a walk, send a text, or step outside for a few minutes to shift your focus.</li>
+  <li><strong>Challenge the thought.</strong> If you notice a thought like "one drink will not hurt," pause and replace it with your reason for not drinking.</li>
+  <li><strong>Wait it out.</strong> Acknowledge the urge as normal and temporary, without judging yourself, and allow it to pass without acting on it.</li>
+</ul>
+<p>If cravings feel hard to manage, talk with a doctor about medication-assisted treatment, which combines medication with counseling or therapy. For alcohol, nonaddictive medications such as naltrexone and acamprosate can reduce the desire to drink or make drinking feel less rewarding (NIAAA, 2022a; NIDA, 2020). For opioid use, medications such as buprenorphine are usually the first step in treatment, along with therapy (NIDA, 2020). A doctor can help you decide whether medication is a good fit.</p>
+
+<h2>How to Say No to a Drink at a Holiday Party</h2>
+<p>To say no to a drink at a holiday party, keep your answer short and friendly, such as "no, thanks," and plan what you will say before you arrive (NIAAA, 2022b).</p>
+<p>Pressure to drink can be direct, such as someone offering you a drink. It can also be indirect, such as feeling tempted just by being around people who are drinking (NIAAA, 2022b).</p>
+
+<h3>What Should You Say When Someone Offers You a Drink?</h3>
+<p>A short, clear, and friendly answer usually works better than a long explanation or a vague excuse (NIAAA, 2022b). It may help to prepare a few responses in case the person keeps asking:</p>
+<ul>
+  <li>"No, thank you."</li>
+  <li>"No, thanks. I'm not drinking."</li>
+  <li>"I'm not drinking these days, and I'd appreciate your support."</li>
+</ul>
+<p>You can also repeat the same short answer each time, sometimes called the "broken record" approach. Practicing your answer out loud beforehand may make it easier to say when the moment comes (NIAAA, 2022b).</p>
+
+<h3>Do You Have to Explain Why You Are Not Drinking?</h3>
+<p>No. The decision not to drink is yours, and it deserves respect (NIAAA, 2022b). Research also shows that people who choose not to drink can enjoy celebrations as much as those who drink (NIAAA, 2024). If someone keeps pressing, you can walk away.</p>
+
+<h2>Planning for a Sober Thanksgiving and a Sober Christmas</h2>
+<p>A sober Thanksgiving and a sober Christmas both start with a plan for each event: how you will get there, what you will drink, who you can call for support, and when you will leave. Each holiday brings its own pressures, so your plan may look different for each one.</p>
+
+<h3>How Can You Plan for a Sober Thanksgiving?</h3>
+<p>Thanksgiving often centers on a long meal with relatives, which can mean several hours around alcohol. It may help to bring your own drinks, set a time to leave, and plan a check-in call with a sober friend or sponsor. If certain topics tend to lead to conflict, decide ahead of time to step away from those conversations.</p>
+
+<h3>How Can You Stay Sober Over Christmas and New Year's?</h3>
+<p>The weeks around Christmas and New Year's often bring several events in a short period, including work parties and family visits. Spacing out commitments, declining some invitations, and scheduling sober activities, such as a support group meeting, may reduce the pressure. For a toast, you can raise a glass of sparkling water.</p>
+
+<h2>What to Do If You Slip During the Holidays</h2>
+<p>A slip, or a return to drinking or drug use after a period of sobriety, can feel discouraging. These steps may help you get back on track (NIAAA, 2022c):</p>
+<ul>
+  <li><strong>Stop as soon as you can.</strong> Having one drink does not mean you have to keep drinking.</li>
+  <li><strong>Avoid harsh self-criticism.</strong> Guilt or anger can make it harder to ask for help.</li>
+  <li><strong>Reach out right away.</strong> Contact your health care provider or a sober, supportive friend, or go to a recovery meeting.</li>
+  <li><strong>Learn from the experience.</strong> When you feel ready, think about what led to the slip and identify what you can do differently moving forward.</li>
+</ul>
+
+<h3>Does a Relapse Mean Treatment Did Not Work?</h3>
+<p>No. Relapse rates for substance use disorders are similar to those for other long-term conditions, such as high blood pressure and asthma. A relapse may mean that treatment needs to be resumed, adjusted, or changed (NIDA, 2020).</p>
+<p>For some substances, returning to use after a period of abstinence can also increase the risk of overdose, since a person's tolerance may have decreased, making a previously familiar amount potentially dangerous. If you suspect an overdose, <a href="/blog/what-does-lean-do/">call 911 immediately</a>.</p>
+
+<h2>Key Takeaways</h2>
+<ul>
+  <li>The holidays can bring more alcohol and more stress, which may increase the risk of relapse.</li>
+  <li>Planning each event, keeping an alcohol-free drink in hand, and having an exit plan can make gatherings easier.</li>
+  <li>A short, friendly "no, thanks" is usually enough. You do not owe anyone an explanation for not drinking.</li>
+  <li>A slip does not erase your progress. Reaching out for support quickly can help you get back on track.</li>
+</ul>
+
+<h2>Outpatient Addiction Treatment in West Palm Beach</h2>
+<p>Sunview Wellness is a Joint Commission accredited <a href="/what-we-treat/substance-use/">outpatient treatment center</a> in West Palm Beach for adults 18 and older. Care is delivered at three levels, <a href="/programs/php/">Partial Hospitalization (PHP)</a>, <a href="/programs/iop/">Intensive Outpatient (IOP)</a>, and <a href="/programs/outpatient/">Outpatient Programming (OP)</a>, including an <a href="/programs/evening-iop/">evening IOP</a> that meets three evenings a week, so you can keep working, studying, and living at home during treatment, including through the holiday season. Free door-to-door transportation is available for clients who cannot drive, and family members can take part in treatment, too.</p>
+<p>Our PhD-led clinical team brings many years of combined experience, using <a href="/therapies/inner-child-therapy/">Inner Child Therapy</a> to address the shame, fear, and long-held patterns that can underlie substance use.</p>
+<p>We're in network with most major insurance carriers, including Florida Medicaid plans. Our <a href="/admissions/insurance/">admissions team can verify your benefits</a> at no cost and explain your options before you decide on care.</p>
+<p><a href="/admissions/"><strong>Speak With Admissions</strong></a></p>
+<p><strong>Call <a href="${SITE.phoneHref}">${SITE.phone}</a></strong></p>
+`,
+    sources: [
+      { label: 'American Psychiatric Association. (2025). Americans Are More Anxious Than Last Year About the Upcoming Holidays; Health Care and the Economy Also Major Concerns for Many. News Releases.', url: 'https://www.psychiatry.org/news-room/news-releases/americans-more-anxious-about-the-holidays' },
+      { label: "National Institute on Alcohol Abuse and Alcoholism (NIAAA). (2024). Holiday Drinking and Your Health. NIAAA Director's Blog.", url: 'https://www.niaaa.nih.gov/about-niaaa/directors-page/niaaa-directors-blog/holiday-drinking-and-your-health' },
+      { label: 'National Institute on Alcohol Abuse and Alcoholism (NIAAA). (2022a). How to Stop Alcohol Cravings. Rethinking Drinking.', url: 'https://rethinkingdrinking.niaaa.nih.gov/tools/worksheets-more/how-stop-alcohol-cravings' },
+      { label: 'National Institute on Alcohol Abuse and Alcoholism (NIAAA). (2022b). Building Your Drink Refusal Skills. Rethinking Drinking.', url: 'https://rethinkingdrinking.niaaa.nih.gov/tools/worksheets-more/building-your-drink-refusal-skills' },
+      { label: 'National Institute on Drug Abuse (NIDA). (2020). Treatment and Recovery. Drugs, Brains, and Behavior: The Science of Addiction.', url: 'https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery' },
+      { label: 'National Institute on Alcohol Abuse and Alcoholism (NIAAA). (2022c). Recovering From a Drinking Episode When Your Goal Is to Quit. Rethinking Drinking.', url: 'https://rethinkingdrinking.niaaa.nih.gov/tools/worksheets-more/recovering-drinking-episode-when-your-goal-quit' },
+    ],
+  },
+  {
+    slug: 'help-someone-with-a-drinking-problem',
+    type: 'article',
+    title: 'How to Help Someone With a Drinking Problem Over the Holidays',
+    seoTitle: 'How to Help Someone With a Drinking Problem', // <title> only (≤60, answer 9.1)
+    dek: "Worried about a loved one's drinking this holiday season? Learn how to recognize a drinking problem, start the conversation, and know what to expect from an intervention.",
+    metaDescription: 'How to help someone with a drinking problem over the holidays: recognize the signs, start the conversation, and learn how an intervention works.',
+    date: '2026-12-10',
+    author: 'dana-martin', // slug in src/data/team.js — prescribed as the article's author in the docx brief
+    category: 'Substance Use',
+    // Docx citation markers [1]-[7] converted to the site's (Author, Year) in-text style, mapped from the docx's
+    // own hyperlinks (document.xml.rels), not guessed from the Sources list order. No same-org-same-year
+    // collisions in this doc's source list, so no letter suffixes are needed.
+    // Compliance: the docx's "we are in-network with most major insurance plans, including Medicaid" blanket
+    // claim is replaced with the site's standard sentence, matching codependent-meaning and what-does-lean-do.
+    // Phone pulled from SITE, never the docx's stale (561) 269-3175.
+    // Cannibalization check (2026-12-10): codependent-meaning already covers an enabling-vs-helping list and a
+    // brief CRAFT mention from the same sources, so that section here is trimmed to a short holiday-specific
+    // version with an explicit cross-link to codependent-meaning for the deeper dive, per the docx's own
+    // instruction ("Our article on codependency explains how to set boundaries..."). The rest of this post
+    // (recognizing AUD, how to talk to someone, staging an intervention, Florida's Marchman Act, getting someone
+    // into rehab) is genuinely new content, not covered elsewhere — not a fold, a complement.
+    // Interlinks: /blog/codependent-meaning/, /blog/physical-signs-of-alcoholism/,
+    // /what-we-treat/substance-use/alcohol/, /admissions/for-families/, /programs/evening-iop/,
+    // /programs/php/, /programs/iop/, /programs/outpatient/, /therapies/inner-child-therapy/, /admissions/insurance/.
+    body: `
+<p>Holiday gatherings often bring family members together for longer than usual, which can make changes in a loved one's drinking easier to notice.</p>
+<p>This article covers how to recognize a drinking problem, what to avoid during the holidays, how to talk to someone about their drinking, how to stage an intervention, and how to get someone into rehab.</p>
+
+<h2>How to Help an Alcoholic: Where to Start</h2>
+<p>Health care providers use the term alcohol use disorder (AUD) for what many people call alcoholism. The National Institute on Alcohol Abuse and Alcoholism (NIAAA) defines AUD as a medical condition in which a person has difficulty stopping or controlling their drinking despite negative effects on their health, work, or relationships (NIAAA, 2025). NIAAA notes that a person with AUD has a medical problem, not a lack of willpower (NIAAA, 2020).</p>
+<p>A drinking problem is not measured by how much or how often a person drinks, but by how drinking affects their life. A loved one may have a drinking problem if they (MedlinePlus, 2026):</p>
+<ul>
+  <li><strong>Drink more than intended.</strong> They regularly drink more than they planned and cannot cut back.</li>
+  <li><strong>Spend a lot of time on alcohol.</strong> Drinking, or recovering from its effects, takes up a large part of their time.</li>
+  <li><strong>Have problems because of drinking.</strong> Their drinking leads to trouble at work, school, or home, with the law, or in relationships.</li>
+  <li><strong>Miss important activities.</strong> They skip work, school, or social plans because of alcohol use.</li>
+</ul>
+<figure><img src="/images/blog/infographics/drinking-problem-signs-checklist.svg" width="1200" height="374" loading="lazy" alt="A loved one may have a drinking problem if they drink more than intended, spend a lot of time on alcohol, have problems at work, school, home or in relationships because of drinking, or miss important activities because of alcohol use." /></figure>
+<p>Our article on the <a href="/blog/physical-signs-of-alcoholism/">physical signs of alcoholism</a> describes other changes family members may notice.</p>
+<p>Many people with a drinking problem do not seek treatment on their own. In the 2025 National Survey on Drug Use and Health, about 83% of people who felt they needed substance use treatment but did not receive it said they thought they should be able to handle their alcohol or drug use on their own (SAMHSA, 2026).</p>
+
+<h3>Should I Call My Loved One an Alcoholic?</h3>
+<p>No, you should not use labels such as "alcoholic" when talking with a loved one about their drinking. Describing specific behaviors and your concern for their health may help instead (MedlinePlus, 2026).</p>
+
+<h2>What to Avoid During the Holidays</h2>
+<p>Holiday events often include alcohol. The common recommendation is to set boundaries for your own actions so that you do not encourage the drinking of someone else: don't make excuses for your loved one's drinking, don't take on responsibilities they're avoiding, don't drink with them, and don't argue while they're drinking (MedlinePlus, 2026). If you're hosting, offering alcohol-free options can help create a more comfortable environment for every guest.</p>
+<p>Our article on <a href="/blog/codependent-meaning/">what codependency looks like</a> covers the fuller picture of enabling versus helping, and how to set boundaries while you continue to offer support.</p>
+
+<h3>What Should I Do if Someone Drinks Heavily at a Family Event?</h3>
+<p>A family event is usually not the right setting for a serious conversation. NIAAA advises waiting until the person is safe and stable. If the person is in crisis or has a medical emergency, call 911 immediately (NIAAA, 2020).</p>
+
+<h2>How to Talk to Someone About Their Drinking</h2>
+<p>NIAAA recommends a nonjudgmental tone and notes that showing empathy may lead to a more productive conversation. These steps may help (NIAAA, 2020; MedlinePlus, 2026):</p>
+<ul>
+  <li><strong>Choose the right time.</strong> Thanksgiving dinner is probably not a good time for a thoughtful discussion about treatment, and neither is any other time when the person has been drinking. A private conversation before or after a gathering may work better.</li>
+  <li><strong>Prepare what you want to say.</strong> Planning ahead, or practicing with someone else, can help you stay focused.</li>
+  <li><strong>Use "I" statements.</strong> Explain how the drinking affects you, refer to specific behaviors that have worried you, and say that you are concerned about their health.</li>
+  <li><strong>Avoid lectures and threats.</strong> Do not resort to preaching, guilt, threats, or pleading.</li>
+  <li><strong>Offer a next step.</strong> Offer to go with your loved one to see a health care provider or addiction counselor.</li>
+</ul>
+
+<h3>What if My Loved One Is Not Ready to Get Help?</h3>
+<p>It may take several conversations before a loved one agrees to get help (MedlinePlus, 2026). Give the person time to think, then ask what kinds of help they might be willing to try (NIAAA, 2020).</p>
+
+<h2>How to Stage an Intervention</h2>
+<p>An intervention is a planned conversation in which family members and other important people in a person's life ask them to accept help. An intervention is often led by a counselor who works with a treatment program (MedlinePlus, 2026).</p>
+<p>Some interventions are built around confrontation. NIAAA advises against ganging up on a person or backing them into a corner, so that they feel supported rather than threatened (NIAAA, 2020). If you plan an intervention, these steps may help:</p>
+<ul>
+  <li><strong>Work with a professional.</strong> An addiction counselor can help plan and lead the conversation.</li>
+  <li><strong>Keep the group small.</strong> Include a few people your loved one trusts.</li>
+  <li><strong>Prepare what each person will say.</strong> Each person can describe specific behaviors and how the drinking has affected them.</li>
+  <li><strong>Have treatment options ready.</strong> Researching programs in advance allows you to share facts about each option, not only feelings (NIAAA, 2020).</li>
+  <li><strong>Plan for a "no."</strong> Agree on how you will continue to offer support if your loved one does not accept help right away.</li>
+</ul>
+
+<h3>Is There an Alternative to a Traditional Intervention?</h3>
+<p>Yes. NIAAA lists Community Reinforcement and Family Training (CRAFT) as an evidence-based, nonconfrontational method of encouraging people to enter treatment (NIAAA, 2026). A traditional intervention is a single meeting with the person who is drinking. CRAFT works with family members over time instead, teaching communication skills, ways to encourage treatment, and steps to protect their own safety and well-being (APA, 2011).</p>
+<p>In one comparison study, family members were more likely to drop out of a traditional intervention than CRAFT, often to avoid confronting their loved one (NIAAA, 2026; APA, 2011).</p>
+
+<h2>How to Get Someone Into Rehab</h2>
+<p>If your loved one agrees to get help, start with their primary care provider, who may recommend an addiction treatment program or specialist. A local hospital, the person's insurance plan, or an employee assistance program (EAP) can also help (MedlinePlus, 2026).</p>
+<p>AUD treatment can be outpatient or inpatient and may include behavioral treatments, mutual-support groups, and medications. The FDA has approved three nonaddictive medications for AUD: naltrexone, acamprosate, and disulfiram. A doctor can explain whether medication is appropriate. People with severe AUD may need medical help to stop drinking, because severe alcohol withdrawal can be life-threatening (NIAAA, 2025).</p>
+<p>You can also offer to call programs together, check insurance coverage, or go with your loved one to appointments. For your own support, consider Al-Anon or a counselor who works with partners and peers of people navigating alcohol problems (MedlinePlus, 2026).</p>
+
+<h3>Can You Force Someone Into Rehab in Florida?</h3>
+<p>In most cases, you cannot force an adult to get help (MedlinePlus, 2026). Florida's Marchman Act allows involuntary assessment and treatment only in limited situations, such as when a person has lost self-control over their substance use and their judgment is so impaired they cannot recognize their need for help, or when they are likely to harm themselves or others. Under the law, refusing treatment alone does not show a lack of judgment (Florida Senate, 2025).</p>
+
+<h2>Key Takeaways</h2>
+<ul>
+  <li>AUD is a medical condition in which a person has difficulty stopping or controlling their drinking despite negative consequences.</li>
+  <li>During the holidays, avoid making excuses for a loved one or arguing while they are drinking.</li>
+  <li>Talk at a private, sober time, using "I" statements and specific examples.</li>
+  <li>Interventions are often led by a counselor, and CRAFT offers a nonconfrontational alternative.</li>
+</ul>
+
+<h2>Outpatient Alcohol Treatment and Family Support in West Palm Beach</h2>
+<p>Sunview Wellness is a Joint Commission accredited outpatient treatment center in West Palm Beach for adults 18 and older. Our <a href="/what-we-treat/substance-use/alcohol/">alcohol addiction treatment</a> is outpatient, so your loved one can begin care while living at home and staying present for the holidays. Care is delivered at three levels, <a href="/programs/php/">Partial Hospitalization (PHP)</a>, <a href="/programs/iop/">Intensive Outpatient (IOP)</a>, and <a href="/programs/outpatient/">Outpatient Programming (OP)</a>, including an <a href="/programs/evening-iop/">evening IOP</a> that meets three evenings a week after work, and with your loved one's consent, family members can take part in <a href="/admissions/for-families/">family sessions</a>.</p>
+<p>Our PhD-led clinical team uses <a href="/therapies/inner-child-therapy/">Inner Child Therapy</a> to address shame, fear, and long-held patterns that can underlie heavy drinking.</p>
+<p>We're in network with most major insurance carriers, including Florida Medicaid plans. Our <a href="/admissions/insurance/">admissions team can verify benefits</a> at no cost and explain the options before your loved one decides which level of care they need.</p>
+<p><a href="/admissions/"><strong>Ask About Coverage</strong></a></p>
+<p><strong>Call <a href="${SITE.phoneHref}">${SITE.phone}</a></strong></p>
+`,
+    sources: [
+      { label: "National Institute on Alcohol Abuse and Alcoholism (NIAAA). (2025). Understanding Alcohol Use Disorder. Alcohol's Effects on Health.", url: 'https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-alcohol-use-disorder' },
+      { label: 'National Institute on Alcohol Abuse and Alcoholism (NIAAA). (2020). Starting the Conversation. NIAAA Alcohol Treatment Navigator.', url: 'https://alcoholtreatment.niaaa.nih.gov/support-through-the-process/starting-the-conversation' },
+      { label: 'National Library of Medicine (NLM). (2026). Helping a Loved One With a Drinking Problem. MedlinePlus Medical Encyclopedia.', url: 'https://medlineplus.gov/ency/patientinstructions/000815.htm' },
+      { label: 'Substance Abuse and Mental Health Services Administration (SAMHSA). (2026). SAMHSA Releases Annual National Survey on Drug Use and Health. Press Announcements.', url: 'https://www.samhsa.gov/newsroom/press-announcements/20260727/samhsa-releases-annual-national-survey-on-drug-use-and-health' },
+      { label: 'National Institute on Alcohol Abuse and Alcoholism (NIAAA). (2026). Helpful Links. NIAAA Alcohol Treatment Navigator.', url: 'https://alcoholtreatment.niaaa.nih.gov/helpful-links' },
+      { label: 'American Psychological Association (APA). (2011). Community Reinforcement and Family Training (CRAFT). Caregiver Briefcase.', url: 'https://www.apa.org/pi/about/publications/caregivers/practice-settings/intervention/community-reinforcement' },
+      { label: 'The Florida Senate. (2025). Section 397.675: Criteria for Involuntary Admissions. The 2025 Florida Statutes.', url: 'https://www.flsenate.gov/Laws/Statutes/2025/397.675' },
+    ],
+  },
 ];
 
 export const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));
